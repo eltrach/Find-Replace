@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Find & Replace Inputs",
+  "version": "1.0.0",
+  "description": "Finds and replaces text inside inputs and textareas on the current page with proper event dispatch so sites detect the change.",
+  "action": {
+    "default_title": "Find & Replace"
+  },
+  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {},
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

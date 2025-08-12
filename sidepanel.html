@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find & Replace</title>
+    <link rel="stylesheet" href="popup.css" />
+    <style>
+      /* Make it feel like a native side panel */
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+      }
+      body {
+        overflow: auto;
+      }
+      .card {
+        padding: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- reuse popup UI -->
+    <div class="card">
+      <div class="title">
+        <div class="logo">🔍</div>
+        <div>
+          <h1>Find and replace</h1>
+        </div>
+        <button id="settingsBtn" class="icon" title="Settings">⚙️</button>
+      </div>
+
+      <div class="field">
+        <label for="findInput">Find</label>
+        <input id="findInput" type="text" placeholder="Enter text to find" />
+      </div>
+
+      <div class="options">
+        <label class="checkbox">
+          <input id="regexInput" type="checkbox" />
+          <span>Regex</span>
+        </label>
+        <label class="checkbox">
+          <input id="ignoreCaseInput" type="checkbox" />
+          <span>Ignore case</span>
+        </label>
+        <label class="checkbox">
+          <input id="wholeWordInput" type="checkbox" />
+          <span>Match whole word</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="replaceInput">Replace</label>
+        <input id="replaceInput" type="text" placeholder="Replacement text" />
+      </div>
+
+      <div class="actions">
+        <button id="replaceBtn" class="btn primary">Replace</button>
+        <button id="recoverBtn" class="btn">Recover</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
